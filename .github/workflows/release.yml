@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Windows installer and publish release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch Android platform-tools (adb)
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP\platform-tools.zip"
+          Invoke-WebRequest -Uri "https://dl.google.com/android/repository/platform-tools-latest-windows.zip" -OutFile $zip -UseBasicParsing
+          Expand-Archive -Path $zip -DestinationPath "." -Force
+
+      - name: Fetch UAD-ng package list
+        run: node fetch-uad.mjs
+
+      - name: Typecheck
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build installer
+        run: npm run build
+
+      - name: Publish GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $exe = Get-ChildItem "release\*.exe" | Select-Object -First 1
+          if (-not $exe) { throw "No installer found in release/" }
+          gh release create "${{ github.ref_name }}" $exe.FullName --title "Phone Optimizer ${{ github.ref_name }}" --generate-notes --verify-tag

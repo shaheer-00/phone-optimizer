@@ -19,21 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party components distributed with this application carry their own
-licenses:
-
-  Android platform-tools (adb)
-    © The Android Open Source Project — Apache License 2.0
-    See platform-tools/NOTICE for the bundled license text.
-
-  Typefaces Sora, Manrope, JetBrains Mono
-    © their respective authors — SIL Open Font License 1.1
-    License texts: src/renderer/ui/fonts/OFL-*.txt
-
-  Package data cross-checked against UAD-ng
-    Universal Android Debloater Next Generation — GPL-3.0
-    Its data is imported by the user at runtime and is not redistributed in
-    this repository.

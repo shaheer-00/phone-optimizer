@@ -3,6 +3,14 @@
   "productName": "Phone Optimizer",
   "version": "1.0.0",
   "description": "Android debloat and optimization tool over ADB",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shaheer-00/phone-optimizer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shaheer-00/phone-optimizer/issues"
+  },
+  "homepage": "https://github.com/shaheer-00/phone-optimizer#readme",
   "main": "dist-electron/main.js",
   "scripts": {
     "dev": "vite",
@@ -15,7 +23,7 @@
     "lint": "tsc --noEmit",
     "shots": "node scripts/capture-screenshots.cjs"
   },
-  "author": "",
+  "author": "Shaheer",
   "license": "MIT",
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",

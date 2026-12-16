@@ -13,10 +13,15 @@ Review every change before it runs. Snapshot first, restore in one click.
 [![Built with](https://img.shields.io/badge/Electron%20%C2%B7%20React%20%C2%B7%20TypeScript-2B3138?style=flat-square)](#architecture)
 [![Tests](https://img.shields.io/badge/tests-309%20passing-3DDC97?style=flat-square)](#development)
 [![License](https://img.shields.io/badge/license-MIT-98A2AD?style=flat-square)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/shaheer-00/phone-optimizer?style=flat-square&color=3DDC97)](https://github.com/shaheer-00/phone-optimizer/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/shaheer-00/phone-optimizer/total?style=flat-square&color=2B3138)](https://github.com/shaheer-00/phone-optimizer/releases)
 
 </div>
 
 ![Phone Optimizer — Map screen, dark theme](docs/screenshots/03-map.png)
+
+> **[Download the latest release »](https://github.com/shaheer-00/phone-optimizer/releases/latest)**
+> — Windows installer, ADB bundled, no root required. See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -163,6 +168,8 @@ This app can make a phone unusable if used carelessly. It is built to prevent th
 
 ## Install (end user)
 
+**[Get the latest installer from GitHub Releases »](https://github.com/shaheer-00/phone-optimizer/releases/latest)**
+
 1. **Run the installer** — `Phone Optimizer Setup x.y.z.exe` (NSIS, per-user install).
    ADB is bundled; you never install platform-tools yourself.
 2. **USB driver** — Windows 10/11 usually works out of the box. If the phone is not
@@ -241,7 +248,8 @@ two lists disagree, the stricter rating wins and the UI shows both.
 
 ## Credits & license
 
-Application code: **MIT** — see [LICENSE](LICENSE).
+Application code: **MIT** — see [LICENSE](LICENSE). Third-party components and their
+licenses are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md):
 
 - Bundled **Android platform-tools** — © The Android Open Source Project, Apache License 2.0.
 - Bundled typefaces **Sora**, **Manrope**, **JetBrains Mono** — SIL Open Font License 1.1,
