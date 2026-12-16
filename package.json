@@ -1,0 +1,65 @@
+{
+  "name": "phone-optimizer",
+  "productName": "Phone Optimizer",
+  "version": "1.0.0",
+  "description": "Android debloat and optimization tool over ADB",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:main": "node build-main.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer && electron-builder",
+    "start": "npm run build:main && npm run build:renderer && electron .",
+    "test": "vitest run --config vitest.config.ts",
+    "test:watch": "vitest --config vitest.config.ts",
+    "lint": "tsc --noEmit"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "com.phoneoptimizer.app",
+    "productName": "Phone Optimizer",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Phone Optimizer"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "extraResources": [
+      { "from": "platform-tools", "to": "platform-tools", "filter": ["**/*"] },
+      { "from": "data", "to": "data", "filter": ["**/*"] },
+      { "from": "resources/uad", "to": "uad", "filter": ["**/*"] }
+    ]
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

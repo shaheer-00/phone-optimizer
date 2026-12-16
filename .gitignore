@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+.DS_Store
+shot-*.png
+smoke-*.cjs
+platform-tools/
+resources/uad/
+design-extract/
