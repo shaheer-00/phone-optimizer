@@ -12,7 +12,8 @@
     "start": "npm run build:main && npm run build:renderer && electron .",
     "test": "vitest run --config vitest.config.ts",
     "test:watch": "vitest --config vitest.config.ts",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "shots": "node scripts/capture-screenshots.cjs"
   },
   "author": "",
   "license": "MIT",
